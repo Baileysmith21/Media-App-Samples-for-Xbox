@@ -20,7 +20,17 @@ jobs:
         run: nuget restore WebView2/cs/JavaScriptMusicSample/JavaScriptMusicSample.sln
 
       - name: Build UWP Package
-        run: msbuild WebView2/cs/JavaScriptMusicSample/JavaScriptMusicSample.sln /p:Configuration=Release /p:Platform=x64 /p:AppxBundle=Always /p:AppxBundlePlatforms="x64" /p:UapAppxPackageBuildMode=SideloadOnly /p:AppxPackageSigningEnabled=false
+        run: msbuild WebView2/cs/JavaScriptMusicSample/JavaScriptMusicSample.sln /p:Configuration=Release /p:Platform=x64 /p:UapAppxPackageBuildMode=SideloadOnly /p:AppxBundle=Always /p:AppxBundlePlatforms=x64 /p:AppxPackageSigningEnabled=false
+
+      - name: Sign MSIXBundle
+        shell: powershell
+        run: |
+          [xml]$manifest = Get-Content "WebView2/cs/JavaScriptMusicSample/JavaScriptMusicSample/Package.appxmanifest"
+          $publisher = $manifest.Package.Identity.Publisher
+          $cert = New-SelfSignedCertificate -Type Custom -Subject $publisher -KeyUsage DigitalSignature -FriendlyName "XboxDevCert" -CertStoreLocation "Cert:\CurrentUser\My" -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
+          $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1
+          $bundle = Get-ChildItem "WebView2\cs\JavaScriptMusicSample\**\*.msixbundle" -Recurse | Select-Object -First 1
+          & $signtool.FullName sign /fd SHA256 /sha1 $cert.Thumbprint $bundle.FullName
 
       - name: Upload Xbox Package
         uses: actions/upload-artifact@v4
