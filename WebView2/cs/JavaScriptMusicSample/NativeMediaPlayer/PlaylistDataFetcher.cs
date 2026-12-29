@@ -5,7 +5,7 @@ using Windows.Storage;
 
 namespace NativeMediaPlayer
 {
-    public static class PlaylistDataFetcher
+    internal static class PlaylistDataFetcher
     {
         public static async Task<string> GetPlaylistTracks(string playlistId)
         {
