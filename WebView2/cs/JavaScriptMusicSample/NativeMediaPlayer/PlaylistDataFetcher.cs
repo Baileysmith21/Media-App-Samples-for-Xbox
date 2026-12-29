@@ -24,8 +24,7 @@ namespace NativeMediaPlayer
         /// <param name="playlistId">A unique identifier for the playlist to describe.</param>
         public static async Task<string> GetPlaylistTracks(string playlistId)
         {
-            Uri uri = new Uri($"ms-appx:///WebCode/playlistdata/{playlistId}.json");
-            return await FetchStringFromUri(uri);
+            Uri uri = new Uri($"https://githubusercontent.com{playlistId}.json");
         }
 
         /// <summary>
@@ -36,7 +35,7 @@ namespace NativeMediaPlayer
         /// <returns>A fully-qualified URI that can be used to access the track.</returns>
         public static string GetUriFromTrackId(string trackId)
         {
-            return $"ms-appx:///WebCode/music/{trackId}.mp3";
+            return $"https://githubusercontent.com{trackId}.mp3";
         }
 
         /// <summary>
