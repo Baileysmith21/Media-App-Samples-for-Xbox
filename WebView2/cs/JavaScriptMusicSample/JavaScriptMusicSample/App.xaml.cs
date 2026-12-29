@@ -45,7 +45,7 @@ namespace JavaScriptMusicSample
             this.LeavingBackground += OnLeavingBackground;
 
             // On Xbox, this turns off the virtual cursor so your app can be driven by the gamepad
-            this.RequiresPointerMode = ApplicationRequiresPointerMode.WhenRequested;
+            this.RequiresPointerMode = ApplicationRequiresPointerMode.Auto;
 
             // The WebView's default draw color can sometimes show while a page is loading. Set it to
             // something that matches the app's color scheme so it does not produce a jarring flash.
@@ -165,29 +165,7 @@ namespace JavaScriptMusicSample
             // in background mode and still has a view with content
             // then the view can be released to save memory and 
             // can be recreated again later when leaving the background.
-            if (Window.Current.Content != null)
-            {
-                ShowToast("Unloading view");
-
-                // Clear the view content. Note that views should rely on
-                // events like Page.Unloaded to further release resources. Be careful
-                // to also release event handlers in views since references can
-                // prevent objects from being collected. C++ developers should take
-                // special care to use weak references for event handlers where appropriate.
-                rootFrame = null;
-                Window.Current.Content = null;
-
-                // Finally, clearing the content above and calling GC.Collect() below 
-                // is what will trigger each Page.Unloaded handler to be called.
-                // In order for the resources each page has allocated to be released,
-                // it is necessary that each Page also call GC.Collect() from its
-                // Page.Unloaded handler.
-            }
-
-            // Run the GC to collect released resources, including triggering
-            // each Page.Unloaded handler to run.
-            GC.Collect();
-
+            
             ShowToast("Finished reducing memory usage");
         }
 
