@@ -31,8 +31,7 @@ namespace JavaScriptMusicSample
         /// For the purposes of this sample, we're using HTML/JavaScript embedded within the app itself, but
         /// you can just as easily point this to a web URL where your app code is hosted instead.
         /// </summary>
-        private const string initialUri = "https://local.webcode/music-player.html";
-
+        private const string initialUri = "https://music.youtube.com";
         public MainPage()
         {
             this.InitializeComponent();
@@ -142,15 +141,7 @@ namespace JavaScriptMusicSample
         {
             // Drop references to the WebView so that it can be garbage collected
             // This allows our app to reduce its memory footprint
-            if (webView != null)
-            {
-                webView.NavigationCompleted -= OnNavigationCompleted;
-                webView.Close();
-            }
-            this.Content = null;
-            webView = null;
-
-            GC.Collect();
+            
         }
 
         /// <summary>
