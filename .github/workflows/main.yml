@@ -1,0 +1,29 @@
+name: Build Xbox Music Sample
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v2
+
+      - name: Restore NuGet Packages
+        run: nuget restore WebView2/cs/JavaScriptMusicSample/JavaScriptMusicSample.sln
+
+      - name: Build UWP Package
+        run: msbuild WebView2/cs/JavaScriptMusicSample/JavaScriptMusicSample.sln /p:Configuration=Release /p:Platform=x64 /p:AppxBundle=Always /p:AppxBundlePlatforms="x64" /p:UapAppxPackageBuildMode=SideloadOnly /p:AppxPackageSigningEnabled=false
+
+      - name: Upload Xbox Package
+        uses: actions/upload-artifact@v4
+        with:
+          name: XboxMusicSample-Package
+          path: WebView2/cs/JavaScriptMusicSample/**/AppPackages/**/*
