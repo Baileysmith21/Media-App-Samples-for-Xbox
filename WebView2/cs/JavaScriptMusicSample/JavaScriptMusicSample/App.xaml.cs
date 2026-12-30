@@ -45,7 +45,7 @@ namespace JavaScriptMusicSample
             this.LeavingBackground += OnLeavingBackground;
 
             // On Xbox, this turns off the virtual cursor so your app can be driven by the gamepad
-            this.RequiresPointerMode = ApplicationRequiresPointerMode.Auto;
+            this.RequiresPointerMode = Windows.UI.Xaml.ApplicationRequiresPointerMode.WhenRequested;
 
             // The WebView's default draw color can sometimes show while a page is loading. Set it to
             // something that matches the app's color scheme so it does not produce a jarring flash.
