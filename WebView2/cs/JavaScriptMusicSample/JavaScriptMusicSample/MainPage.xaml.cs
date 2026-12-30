@@ -73,7 +73,9 @@ namespace JavaScriptMusicSample
             // receiving focus.
             this.Content = webView;
             webView.Focus(FocusState.Programmatic);
-
+webView.IsFocusEngagementEnabled = true;
+webView.RequiresPointer = Windows.UI.Xaml.Controls.RequiresPointer.WhenEngaged;
+webView.IsFocusEngaged = true;
             if (coreWV2 != null)
             {
                 // Change some settings on the WebView. Check the documentation for more options:
