@@ -4,7 +4,7 @@
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
   xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
-  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:uap3="http://microsoft.com"
   IgnorableNamespaces="uap mp uap3">
 
   <Identity
@@ -45,15 +45,8 @@
   </Applications>
 
   <Capabilities>
-    <Capability Name="internetClient" />
-    <uap3:Capability Name="backgroundMediaPlayback"/>
-    <!-- This capability grants the app the ability to play PlayReady content. This sample doesn't
-         actually use any PlayReady content; the capability is listed here for demonstration
-         purposes. If your app needs to be able to play PlayReady content, you will need to
-         uncomment this line. Otherwise, you can delete this line from the manifest.
-         For more details on PlayReady, see:
-         https://learn.microsoft.com/en-us/windows/uwp/audio-video-camera/playready-client-sdk
-    -->
-    <!-- <DeviceCapability Name="6a7e5907-885c-4bcb-b40a-073c067bd3d5"/> -->
-  </Capabilities>
+  <Capability Name="internetClient" />
+  <uap3:Capability Name="backgroundMediaPlayback" />
+  <rescap:Capability Name="extendedExecutionUnconstrained" />
+</Capabilities>
 </Package>
