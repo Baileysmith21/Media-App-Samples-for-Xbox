@@ -5,7 +5,7 @@
   xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
   xmlns:uap3="http://microsoft.com"
-  IgnorableNamespaces="uap mp uap3">
+  xmlns:rescap="http://microsoft.com"
 
   <Identity
     Name="4ba9422a-4dbd-4dba-8ad2-ef61da8c4b15"
